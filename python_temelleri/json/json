@@ -1,0 +1,35 @@
+
+
+# result = requests.get("https://jsonplaceholder.typicode.com/todos")
+
+
+# result = json.loads(result.text)
+
+# print(result[0]["title"])
+# print(type(result))
+# for i in result:
+#     if i["userId"] == 2:
+#         print(i["title"])
+import requests
+import json
+
+api_key = "05ae8dfdbe8aa3c67f40d401"
+
+api_url = f"https://v6.exchangerate-api.com/v6/{api_key}/latest/"
+
+bozulan_doviz = input("bozulan döviz türü: ") #USD
+
+alinan_doviz = input("alınan döviz türü :") #TR
+
+miktar = float(input(f"Ne kadar {bozulan_doviz} bozdurmak istiyorsunuz"))
+
+sonuc = requests.get(api_url + bozulan_doviz)
+
+sonuc_json = json.loads(sonuc.text)
+
+# print(sonuc_json["conversion_rates"][alinan_doviz])
+
+print(f"1 {bozulan_doviz} = {sonuc_json["conversion_rates"][alinan_doviz]} {alinan_doviz}")
+print(f"{miktar} USD {miktar * sonuc_json["conversion_rates"][alinan_doviz]} {alinan_doviz} olarak dönüştürüldü. ")
+
+import json
